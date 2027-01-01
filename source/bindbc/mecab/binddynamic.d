@@ -88,12 +88,12 @@ __gshared
     /**
      * C wrapper of MeCab::Tagger::parse(char *str)
      */
-    const(char)* function(mecab_t* mecab, char* str) mecab_sparse_tostr;
+    const(char)* function(mecab_t* mecab, const(char)* str) mecab_sparse_tostr;
 
     /**
      * C wrapper of MeCab::Tagger::parse(char *str, size_t len)
      */
-    const(char)* function(mecab_t* mecab, char* str, size_t len) mecab_sparse_tostr2;
+    const(char)* function(mecab_t* mecab, const(char)* str, size_t len) mecab_sparse_tostr2;
 
     /**
      * C wrapper of MeCab::Tagger::parse(char *str, char *ostr, size_t olen)
@@ -214,7 +214,7 @@ __gshared
     /**
      * C wrapper of MeCab::Lattice::sentence()
      */
-    char* function(mecab_lattice_t* lattice) mecab_lattice_get_sentence;
+    const(char)* function(mecab_lattice_t* lattice) mecab_lattice_get_sentence;
 
     /**
      * C wrapper of MeCab::Lattice::set_sentence(sentence)

@@ -91,7 +91,7 @@ const(char)* mecab_sparse_tostr2(mecab_t* mecab, const(char)* str, size_t len);
 /**
  * C wrapper of MeCab::Tagger::parse(char *str, char *ostr, size_t olen)
  */
-const(char)* mecab_sparse_tostr3(mecab_t* mecab, const(char)* str, size_t len, char* ostr, size_t olen);
+char* mecab_sparse_tostr3(mecab_t* mecab, const(char)* str, size_t len, char* ostr, size_t olen);
 
 /**
  * C wrapper of MeCab::Tagger::parseToNode(char *str)
@@ -116,7 +116,7 @@ const(char)* mecab_nbest_sparse_tostr2(mecab_t* mecab, size_t N, const(char)* st
 /**
  * C wrapper of MeCab::Tagger::parseNBest(size_t N, char *str, char *ostr, size_t olen)
  */
-const(char)* mecab_nbest_sparse_tostr3(mecab_t* mecab, size_t N, const(char)* str, size_t len,
+char* mecab_nbest_sparse_tostr3(mecab_t* mecab, size_t N, const(char)* str, size_t len,
         char* ostr, size_t olen);
 
 /**
@@ -208,7 +208,7 @@ mecab_node_t* mecab_lattice_get_end_nodes(mecab_lattice_t* lattice, size_t pos);
 /**
  * C wrapper of MeCab::Lattice::sentence()
  */
-char* mecab_lattice_get_sentence(mecab_lattice_t* lattice);
+const(char)* mecab_lattice_get_sentence(mecab_lattice_t* lattice);
 
 /**
  * C wrapper of MeCab::Lattice::set_sentence(sentence)
@@ -340,7 +340,7 @@ mecab_model_t* mecab_model_new(int argc, char** argv);
 /**
  * C wapper of MeCab::Model::create(arg)
  */
-mecab_model_t* mecab_model_new2(char* arg);
+mecab_model_t* mecab_model_new2(const(char)* arg);
 
 /**
  * C wapper of MeCab::deleteModel(model)
